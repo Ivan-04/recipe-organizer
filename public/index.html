@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipe Organizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🍽️ Recipe Organizer</div>
+
+  <nav>
+    <button class="nav-btn active" data-page="recipes">Рецепти <span class="badge" id="b-recipes"></span></button>
+    <button class="nav-btn" data-page="categories">Категории <span class="badge" id="b-categories"></span></button>
+    <button class="nav-btn" data-page="ingredients">Съставки <span class="badge" id="b-ingredients"></span></button>
+    <button class="nav-btn" data-page="users">Потребители <span class="badge" id="b-users"></span></button>
+  </nav>
+
+  <div class="db-box">
+    <div class="db-row"><span>База</span><span>recipe_simple</span></div>
+    <div class="db-row"><span>Статус</span><span id="db-status">...</span></div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <h1 id="page-title">Рецепти</h1>
+    <div class="topbar-right">
+      <input type="text" id="search-input" placeholder="Търси..." style="display:none">
+      <button class="btn-add" id="btn-add">+ Добави</button>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar" style="display:none">
+    <button class="chip active" data-diff="">Всички</button>
+    <button class="chip" data-diff="easy">Лесно</button>
+    <button class="chip" data-diff="medium">Средно</button>
+    <button class="chip" data-diff="hard">Трудно</button>
+    <select id="cat-filter">
+      <option value="">Всички категории</option>
+    </select>
+  </div>
+
+  <div id="content" class="content"></div>
+</main>
+
+<div id="modal-bg" class="modal-bg" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="modal-title"></strong>
+      <button onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal()">Откажи</button>
+      <button class="btn-save" id="btn-save">Запази</button>
+    </div>
+  </div>
+</div>
+
+<div id="detail-bg" class="modal-bg" style="display:none" onclick="if(event.target===this)closeDetail()">
+  <div class="detail-panel" id="detail-panel"></div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
